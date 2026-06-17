@@ -20,7 +20,7 @@ PG_URL = "postgresql://{user}:{pw}@{host}:{port}/{db}".format(
     db=os.getenv("PG_DB", "pdfrag"),
 )
 
-extractor = PDFExtractor()
+extractor = PDFExtractor(api_key=API_KEY)
 processor = ChunkProcessor(api_key=API_KEY)
 store = VectorStore(pg_url=PG_URL, model_name=EMBED_MODEL)
 
