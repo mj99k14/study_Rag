@@ -27,6 +27,11 @@ def get_store() -> VectorStore:
     return _store
 
 
+def _reset_store():
+    global _store
+    _store = None
+
+
 mcp = FastMCP(
     "PDF RAG",
     host="0.0.0.0",

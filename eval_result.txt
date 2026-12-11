@@ -1,0 +1,20 @@
+﻿.\.venv\Scripts\python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to 
+enable higher rate limits and faster downloads.
+At line:1 char:35
++ ... op\PDFRAG"; .\.venv\Scripts\python.exe -W ignore eval.py 2>&1 | Out-F ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 199/199 [00:00<00:00, 21376.49it/s]
+============================================================
+RAG �˻� ��Ȯ�� �� (top-5 Hit Rate)
+============================================================
+
+Traceback (most recent call last):
+  File "C:\Users\YJU\Desktop\PDFRAG\eval.py", line 103, in <module>
+    print(f"[Q{i:02d}] {status}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'cp949' codec can't encode character '\u2705' in position 6: illegal multibyte sequence

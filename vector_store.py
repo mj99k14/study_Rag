@@ -37,11 +37,19 @@ CREATE INDEX IF NOT EXISTS idx_pdf_chunks_source ON pdf_chunks (source);
 
 class VectorStore:
     def __init__(self, pg_url: str, model_name: str):
+        self._pg_url = pg_url
         self.conn = psycopg2.connect(pg_url)
         self.conn.autocommit = True
         with self.conn.cursor() as cur:
             cur.execute(_CREATE_TABLE)
         self.model = HuggingFaceEmbeddings(model_name=model_name)
+
+    def _ensure_connection(self):
+        try:
+            self.conn.cursor().execute("SELECT 1")
+        except Exception:
+            self.conn = psycopg2.connect(self._pg_url)
+            self.conn.autocommit = True
 
     def add_processed_chunks(self, chunks: list[dict], source: str):
         summaries = [c["summary"] for c in chunks]
@@ -73,6 +81,7 @@ class VectorStore:
             )
 
     def search(self, query: str, n_results: int = 5) -> list[dict]:
+        self._ensure_connection()
         with self.conn.cursor() as cur:
             cur.execute(
                 "SELECT id, source, label, pages, summary, original_text, embedding FROM pdf_chunks"
@@ -118,6 +127,7 @@ class VectorStore:
         return [data[rid] for rid in sorted_ids[:n_results]]
 
     def list_documents(self) -> list[str]:
+        self._ensure_connection()
         with self.conn.cursor() as cur:
             cur.execute("SELECT DISTINCT source FROM pdf_chunks ORDER BY source")
             return [row[0] for row in cur.fetchall()]
